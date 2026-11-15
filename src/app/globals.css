@@ -64,7 +64,19 @@
   --primary: #a04100;
   --on-primary: #ffffff;
   --primary-container: #ff6b00;
-  --on-primary-container: #ffffff;
+  /*
+   * Dark brown, not white.
+   *
+   * White on this orange is 2.86:1 — short of the 4.5 AA asks of body text and
+   * short even of the 3.0 for large text. It was not a borderline call: this
+   * is the colour of every call to action in the product, the "Take payment"
+   * button included, so the single most important text in the workspace was
+   * the least readable. #4a1b00 is 5.08:1.
+   *
+   * The orange itself is untouched. Darkening it until white passed would have
+   * meant roughly #b84d00, which is a different brand.
+   */
+  --on-primary-container: #4a1b00;
   --inverse-primary: #ffb693;
 
   /* Secondary — Ketchup Red */
@@ -142,8 +154,14 @@
  * each hue's light and dark ends, so `primary` takes the T80 tone
  * (primary-fixed-dim) and `on-primary` takes the T20 tone. The saturated
  * brand containers (#ff6b00, #da3433, #c19100) are deliberately held constant
- * across themes — they are the CTA/brand surfaces and already read correctly
- * against both grounds.
+ * across themes — they are the CTA/brand surfaces and carry their own
+ * foreground with them.
+ *
+ * That last part used to read "and already read correctly against both
+ * grounds", which was asserted rather than measured and was wrong: white on
+ * #ff6b00 is 2.86:1. The claim is what kept it from being looked at, so the
+ * foregrounds are now pinned by `npm run check:contrast` instead of by a
+ * sentence.
  * ---------------------------------------------------------------- */
 
 [data-theme="dark"] {
